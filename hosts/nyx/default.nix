@@ -24,6 +24,7 @@
     ../common/optional/console.nix
     ../common/optional/cron.nix
     ../common/optional/displaymanager.nix
+    ../common/optional/esp.nix
     ../common/optional/gaming.nix
     ../common/optional/gpg.nix
     ../common/optional/hardware.nix

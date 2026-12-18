@@ -20,6 +20,7 @@
     ../common/optional/backup.nix
     ../common/optional/bluetooth.nix
     ../common/optional/boot.nix
+    ../common/optional/btrfs-balance.nix
     ../common/optional/console.nix
     ../common/optional/cron.nix
     ../common/optional/displaymanager.nix

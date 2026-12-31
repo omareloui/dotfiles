@@ -162,6 +162,7 @@
     automake
     gnumake
     makeWrapper
+    just
 
     # Misc
     awscli2

@@ -27,6 +27,7 @@
     ../common/optional/esp.nix
     ../common/optional/gaming.nix
     ../common/optional/gpg.nix
+    ../common/optional/gvfs.nix
     ../common/optional/hardware.nix
     ../common/optional/homelab
     ../common/optional/hyprland.nix

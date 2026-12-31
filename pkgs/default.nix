@@ -1,5 +1,6 @@
 {pkgs ? import <nixpkgs> {}}: {
   batwarning = pkgs.callPackage ./batwarning {};
+  blood = pkgs.callPackage ./blood {};
 
   cliphist_wrapper = pkgs.callPackage ./cliphist_wrapper {};
   cloud_backup = pkgs.callPackage ./cloud_backup {};

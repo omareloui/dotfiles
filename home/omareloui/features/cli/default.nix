@@ -116,6 +116,9 @@
     man-pages # docs for C
     man-pages-posix # docs for C
 
+    # Blood
+    blood
+
     # Rust
     rustc
     cargo

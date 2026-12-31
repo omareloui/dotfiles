@@ -235,7 +235,7 @@ writeShellApplication {
       }
 
       function human {
-        numfmt --to=iec-i --suffix=B "$1"
+        numfmt --to=iec-i --suffix=B -- "$1"
       }
 
       # join <sep> <items...>

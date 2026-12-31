@@ -79,22 +79,42 @@ writeShellApplication {
         exit 1
       fi
 
-      out=".output.pdf"
-      opt_out=".output.optimized.pdf"
-
-      # shellcheck disable=SC2068
-      magick $@ $out &&
-        optimize -o "$opt_out" "$out"
-
-      if [[ -f $opt_out ]]; then
-        if [[ -n $custom_output ]]; then
-          filename="$custom_output"
-        else
-          filename="$(basename "$(pwd)" | sed 's/ /_/g').pdf"
+      for f in "$@"; do
+        if [[ ! -f "$f" ]]; then
+          echo "''${BOLD}''${RED}Error''${YELLOW}:''${RESET} Not a file: $f" >&2
+          exit 1
         fi
+      done
 
-        mv $opt_out "$filename"
-        rm -f $out
+      if [[ -n $custom_output ]]; then
+        filename="$custom_output"
+      else
+        # Default: <dir name>.pdf next to the first image, never overwriting.
+        dir="$(cd "$(dirname "$1")" && pwd)"
+        base="$(basename "$dir" | sed 's/ /_/g')"
+        filename="$dir/$base.pdf"
+        i=1
+        while [[ -e "$filename" ]]; do
+          filename="$dir/''${base}_$i.pdf"
+          i=$((i + 1))
+        done
       fi
+
+      tmp="$(mktemp -d)"
+      trap 'rm -rf "$tmp"' EXIT
+
+      out="$tmp/output.pdf"
+      opt_out="$tmp/output.optimized.pdf"
+
+      magick "$@" "$out"
+
+      # -f: drop the optimized one when it isn't smaller, keep the raw pdf then.
+      optimize -q -f -o "$opt_out" "$out" || true
+      if [[ -s "$opt_out" ]]; then
+        out="$opt_out"
+      fi
+
+      mv -f "$out" "$filename"
+      echo "$filename"
     '';
 }
